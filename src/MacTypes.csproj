@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+
+    <!-- NuGet package metadata -->
+    <PackageId>MacTypes</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Hugh Bellamy</Authors>
+    <Description>The classic Macintosh Toolbox's basic data types for .NET: Pascal strings (Str15 to Str255) with Mac OS Roman text, four-character codes such as file types and resource types, and dates counted in seconds from 1904. Allocation-free and fast.</Description>
+    <PackageTags>mac;macintosh;classic-mac;pascal-string;str255;str31;ostype;fourcharcode;resource-fork;hfs</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/hughbe/MacTypes</RepositoryUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageProjectUrl>https://github.com/hughbe/MacTypes</PackageProjectUrl>
+    <Copyright>Hugh Bellamy 2026</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MacOSRoman" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/"/>
+  </ItemGroup>
+
+</Project>
