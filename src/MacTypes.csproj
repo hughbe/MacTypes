@@ -9,7 +9,7 @@
 
     <!-- NuGet package metadata -->
     <PackageId>MacTypes</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Hugh Bellamy</Authors>
     <Description>The classic Macintosh Toolbox's basic data types for .NET: Pascal strings (Str15 to Str255) with Mac OS Roman text, four-character codes such as file types and resource types, and dates counted in seconds from 1904. Allocation-free and fast.</Description>
     <PackageTags>mac;macintosh;classic-mac;pascal-string;str255;str31;ostype;fourcharcode;resource-fork;hfs</PackageTags>

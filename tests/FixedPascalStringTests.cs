@@ -249,6 +249,23 @@ public abstract class FixedPascalStringTests<T> where T : struct, IEquatable<T>,
         Assert.False(EqualsString(value, null));
     }
 
+    [Theory]
+    [InlineData("abc", "abc", true)]
+    [InlineData("abc", "abd", false)]
+    [InlineData("abc", "ab\u00E9", false)]
+    [InlineData("caf\u00E9", "caf\u00E9", true)]
+    [InlineData("caf\u00E9", "cafe", false)]
+    [InlineData("caf\u00E9", "caf\u00C9", false)]
+    [InlineData("\u00E9t\u00E9", "\u00E9t\u00E9", true)]
+    [InlineData("\u00E9t\u00E9", "\u00E9te", false)]
+    [InlineData("ab\u2122d", "ab\u2122d", true)]
+    [InlineData("ab\u2122d", "ab\u2122e", false)]
+    [InlineData("ab\u2122d", "Ab\u2122d", false)]
+    public void Equals_Characters_AsciiAndNot(string text, string other, bool expected)
+    {
+        Assert.Equal(expected, EqualsChars(FromString(text), other));
+    }
+
     [Fact]
     public void Equals_Bytes()
     {
