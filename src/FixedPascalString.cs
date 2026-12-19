@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using System.Text;
 using MacOSRoman;
 
 namespace MacTypes;
@@ -92,10 +93,28 @@ internal static class FixedPascalString
             return false;
         }
 
-        // The length byte limits the text to 255 characters.
-        Span<char> chars = stackalloc char[byte.MaxValue];
-        int count = MacRoman.GetChars(bytes, chars, variant);
-        return chars[..count].SequenceEqual(other);
+        // Mac OS Roman is ASCII below 0x80, so compare the ASCII run with the vectorised Ascii.Equals and decode
+        // only the bytes after it.
+        int ascii = bytes.IndexOfAnyExceptInRange((byte)0, (byte)0x7F);
+        if (ascii < 0)
+        {
+            return Ascii.Equals(bytes, other);
+        }
+
+        if (!Ascii.Equals(bytes[..ascii], other[..ascii]))
+        {
+            return false;
+        }
+
+        for (int i = ascii; i < bytes.Length; i++)
+        {
+            if (MacRoman.GetChar(bytes[i], variant) != other[i])
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public static int GetHashCode(ReadOnlySpan<byte> storage)
