@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -101,6 +102,7 @@ public struct FourCharCode : ISpanFormattable, IEquatable<FourCharCode>, ICompar
     /// </summary>
     /// <returns>The span.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [UnscopedRef]
     public Span<byte> AsSpan() => MemoryMarshal.CreateSpan(ref _element0, Size);
 
     /// <summary>
@@ -108,6 +110,7 @@ public struct FourCharCode : ISpanFormattable, IEquatable<FourCharCode>, ICompar
     /// </summary>
     /// <returns>The span.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [UnscopedRef]
     public readonly ReadOnlySpan<byte> AsReadOnlySpan() => MemoryMarshal.CreateReadOnlySpan(ref Unsafe.AsRef(in _element0), Size);
 
     /// <summary>
